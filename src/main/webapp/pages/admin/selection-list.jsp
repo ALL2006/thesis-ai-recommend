@@ -55,17 +55,31 @@
                             <th>ID</th>
                             <th>学生姓名</th>
                             <th>课题名称</th>
-                            <th>指导教师</th>
                             <th>状态</th>
                             <th>申请时间</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td colspan="6" style="text-align: center; color: #999; padding: 40px;">
-                                暂无选题数据
-                            </td>
-                        </tr>
+                        <c:choose>
+                            <c:when test="${not empty selections}">
+                                <c:forEach items="${selections}" var="sel">
+                                    <tr>
+                                        <td>${sel.selectionId}</td>
+                                        <td>${sel.studentName}</td>
+                                        <td>${sel.projectName}</td>
+                                        <td><span class="badge badge-${sel.status}">${sel.status}</span></td>
+                                        <td>${sel.selectTime}</td>
+                                    </tr>
+                                </c:forEach>
+                            </c:when>
+                            <c:otherwise>
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: #999; padding: 40px;">
+                                        暂无选题数据
+                                    </td>
+                                </tr>
+                            </c:otherwise>
+                        </c:choose>
                     </tbody>
                 </table>
             </div>

@@ -56,17 +56,34 @@
                             <th>学生姓名</th>
                             <th>课题名称</th>
                             <th>答辩时间</th>
-                            <th>答辩地点</th>
+                            <th>答辩教室</th>
                             <th>成绩</th>
                             <th>状态</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td colspan="7" style="text-align: center; color: #999; padding: 40px;">
-                                暂无答辩数据
-                            </td>
-                        </tr>
+                        <c:choose>
+                            <c:when test="${not empty defenseList}">
+                                <c:forEach items="${defenseList}" var="def">
+                                    <tr>
+                                        <td>${def.defenseId}</td>
+                                        <td>${def.studentName}</td>
+                                        <td>${def.projectName}</td>
+                                        <td>${def.defenseDate} ${def.defenseTime}</td>
+                                        <td>${def.defenseRoom}</td>
+                                        <td>${def.score}</td>
+                                        <td><span class="badge badge-${def.status}">${def.status}</span></td>
+                                    </tr>
+                                </c:forEach>
+                            </c:when>
+                            <c:otherwise>
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: #999; padding: 40px;">
+                                        暂无答辩数据
+                                    </td>
+                                </tr>
+                            </c:otherwise>
+                        </c:choose>
                     </tbody>
                 </table>
             </div>

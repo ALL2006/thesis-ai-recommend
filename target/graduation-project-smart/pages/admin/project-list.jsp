@@ -55,20 +55,38 @@
                         <tr>
                             <th>ID</th>
                             <th>课题名称</th>
-                            <th>指导教师</th>
                             <th>分类</th>
                             <th>难度</th>
                             <th>最大人数</th>
+                            <th>当前人数</th>
                             <th>状态</th>
-                            <th>发布时间</th>
+                            <th>创建时间</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td colspan="8" style="text-align: center; color: #999; padding: 40px;">
-                                暂无课题数据
-                            </td>
-                        </tr>
+                        <c:choose>
+                            <c:when test="${not empty projects}">
+                                <c:forEach items="${projects}" var="project">
+                                    <tr>
+                                        <td>${project.projectId}</td>
+                                        <td>${project.title}</td>
+                                        <td>${project.category}</td>
+                                        <td>${project.difficulty}</td>
+                                        <td>${project.maxStudents}</td>
+                                        <td>${project.currentStudents}</td>
+                                        <td><span class="badge badge-${project.status}">${project.status}</span></td>
+                                        <td>${project.createTime}</td>
+                                    </tr>
+                                </c:forEach>
+                            </c:when>
+                            <c:otherwise>
+                                <tr>
+                                    <td colspan="8" style="text-align: center; color: #999; padding: 40px;">
+                                        暂无课题数据
+                                    </td>
+                                </tr>
+                            </c:otherwise>
+                        </c:choose>
                     </tbody>
                 </table>
             </div>
