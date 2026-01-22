@@ -205,6 +205,7 @@ public class BaseDAO {
 
         StringBuilder result = new StringBuilder();
         boolean nextUpper = false;
+        boolean isFirst = true;
 
         for (char c : columnName.toCharArray()) {
             if (c == '_') {
@@ -213,8 +214,11 @@ public class BaseDAO {
                 if (nextUpper) {
                     result.append(Character.toUpperCase(c));
                     nextUpper = false;
-                } else {
+                } else if (isFirst) {
                     result.append(Character.toLowerCase(c));
+                    isFirst = false;
+                } else {
+                    result.append(c);
                 }
             }
         }
